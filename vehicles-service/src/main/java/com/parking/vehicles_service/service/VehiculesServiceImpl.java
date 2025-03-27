@@ -5,6 +5,8 @@ import com.parking.vehicles_service.repository.VehiculeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class VehiculesServiceImpl implements VehiculesService {
 
@@ -14,5 +16,10 @@ public class VehiculesServiceImpl implements VehiculesService {
     @Override
     public void addVehicule(Vehicule vehicule) {
         vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getAllVehicules() {
+        return vehiculeRepository.findAll();
     }
 }
