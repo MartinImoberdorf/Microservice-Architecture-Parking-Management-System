@@ -22,4 +22,9 @@ public class VehiculesServiceImpl implements VehiculesService {
     public List<Vehicule> getAllVehicules() {
         return vehiculeRepository.findAll();
     }
+
+    @Override
+    public List<Vehicule> findVehiculeByLicensePlate(String licensePlate) {
+        return vehiculeRepository.findVehiculeByLicensePlate(licensePlate);
+    }
 }
