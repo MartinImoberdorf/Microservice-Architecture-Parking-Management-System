@@ -4,6 +4,7 @@ import com.parking.vehicles_service.model.Vehicule;
 import com.parking.vehicles_service.repository.VehiculeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.webjars.NotFoundException;
 
 import java.util.List;
 
@@ -15,6 +16,10 @@ public class VehiculesServiceImpl implements VehiculesService {
 
     @Override
     public void addVehicule(Vehicule vehicule) {
+        // manejamos que no sean null
+        if (vehicule.getLicensePlate() == null || vehicule.getBrand() == null) {
+            throw new IllegalArgumentException("Vehicule data is incomplete");
+        }
         vehiculeRepository.save(vehicule);
     }
 
@@ -25,6 +30,11 @@ public class VehiculesServiceImpl implements VehiculesService {
 
     @Override
     public List<Vehicule> findVehiculeByLicensePlate(String licensePlate) {
-        return vehiculeRepository.findVehiculeByLicensePlate(licensePlate);
+        try{
+            return vehiculeRepository.findVehiculeByLicensePlate(licensePlate);
+        } catch (Exception e) {
+            throw new NotFoundException("Vehicule not found with license plate: " + licensePlate);
+        }
+
     }
 }
