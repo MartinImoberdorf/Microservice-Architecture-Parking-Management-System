@@ -77,4 +77,7 @@ public class VehiclesServiceImplTest {
         assertEquals(1, foundVehicles.size());
         assertEquals(vehicle, foundVehicles.get(0));
     }
+
+    // FindVehicleByLicensePlateUnsuccess
+    // NotVehiculesYet()
 }
