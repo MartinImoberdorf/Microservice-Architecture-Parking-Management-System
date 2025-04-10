@@ -1,11 +1,14 @@
 package com.parking.vehicles_service.service;
 
-import com.parking.vehicles_service.model.Vehicle;
+import com.parking.vehicles_service.model.entity.Vehicle;
 import com.parking.vehicles_service.repository.VehicleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.webjars.NotFoundException;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -36,5 +39,15 @@ public class VehiclesServiceImpl implements VehiclesService {
             throw new NotFoundException("Vehicle not found with license plate: " + licensePlate);
         }
 
+    }
+
+    // saber si dado una licensePlate un auto fue registrado hoy
+    @Override
+    public boolean wasRegisteredToday(String licensePlate) {
+        LocalDate today = LocalDate.now();
+        LocalDateTime start = today.atStartOfDay();
+        LocalDateTime end = today.atTime(LocalTime.MAX);
+
+        return vehicleRepository.existsByLicensePlateRegisteredTodayAndNotExited(licensePlate, start, end);
     }
 }

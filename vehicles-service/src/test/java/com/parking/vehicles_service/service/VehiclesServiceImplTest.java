@@ -1,6 +1,6 @@
 package com.parking.vehicles_service.service;
 
-import com.parking.vehicles_service.model.Vehicle;
+import com.parking.vehicles_service.model.entity.Vehicle;
 import com.parking.vehicles_service.repository.VehicleRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

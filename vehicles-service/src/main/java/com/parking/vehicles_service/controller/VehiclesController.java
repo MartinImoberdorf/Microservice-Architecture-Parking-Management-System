@@ -1,6 +1,6 @@
 package com.parking.vehicles_service.controller;
 
-import com.parking.vehicles_service.model.Vehicle;
+import com.parking.vehicles_service.model.entity.Vehicle;
 import com.parking.vehicles_service.service.VehiclesServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -48,5 +48,12 @@ public class VehiclesController {
         } catch (Exception e) {
             return ResponseEntity.internalServerError().build(); // Error 500
         }
+    }
+
+    // verifica si la patente fue registrada y no salio
+    @GetMapping("/activeToday/{licensePlate}")
+    public ResponseEntity<Boolean> isVehicleActiveToday(@PathVariable String licensePlate) {
+        boolean exists = vehiclesServiceImpl.wasRegisteredToday(licensePlate);
+        return ResponseEntity.ok(exists);
     }
 }

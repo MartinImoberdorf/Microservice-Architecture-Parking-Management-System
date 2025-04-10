@@ -1,4 +1,4 @@
-package com.parking.vehicles_service.model;
+package com.parking.vehicles_service.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
