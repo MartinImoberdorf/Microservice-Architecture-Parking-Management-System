@@ -5,9 +5,12 @@ import com.parking.parking_service.model.dto.CreateParkingSpotDTO;
 import com.parking.parking_service.model.entities.ParkingSpot;
 import com.parking.parking_service.model.enums.SpotStatus;
 import com.parking.parking_service.repository.ParkingSpotRepository;
+import com.parking.parking_service.service.client.VehicleClientFeign;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -17,6 +20,14 @@ public class ParkingServiceImpl implements ParkingSpotService{
 
     @Autowired
     private ParkingSpotRepository parkingSpotRepository;
+
+    // Feign
+    private final VehicleClientFeign vehicleClientFeign;
+
+    public ParkingServiceImpl(VehicleClientFeign vehicleClient) {
+        this.vehicleClientFeign = vehicleClient;
+    }
+
 
     @Override
     public  ParkingSpot addParkingSpot(CreateParkingSpotDTO createParkingSpotDTO) {
@@ -32,7 +43,9 @@ public class ParkingServiceImpl implements ParkingSpotService{
     @Override
     @Transactional // porque modifica la BD
     public ParkingSpot assignSpot(AssignSpotRequestDTO assignSpotRequestDTO) {
-
+        if(!vehicleClientFeign.isVehicleRegisteredToday(assignSpotRequestDTO.getVehiclePlate())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Vehiculo no registrado hoy");
+        }
         ParkingSpot spot = parkingSpotRepository
                 .findBySpotNumberAndStatus(assignSpotRequestDTO.getSpotNumber(),SpotStatus.AVAILABLE)
                 .orElseThrow(() -> new RuntimeException("❌ No available spots."));
