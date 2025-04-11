@@ -15,20 +15,9 @@ public class Vehicle {
     private Long id;
     private String licensePlate;
     private String brand;
-
-    @Column(updatable = false) // no es actualizable
     @JsonProperty(access = JsonProperty.Access.READ_ONLY) // Solo lectura en JSON
     private LocalDateTime entryTime;
-
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY) // Solo lectura en JSON
     private LocalDateTime exitTime;
 
-    @PrePersist // que al guardar se guarde el tiempo actual
-    protected void onCreate() {
-        this.entryTime = LocalDateTime.now();
-    }
-
-    // marcamos la salida del vehiculo
-    protected void markExit() {
-        this.exitTime = LocalDateTime.now();
-    }
 }
