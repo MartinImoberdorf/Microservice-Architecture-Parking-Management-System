@@ -20,13 +20,7 @@ public class ParkingSpot {
 
     private String vehiclePlate;
 
-    @Column(updatable = false) // no es actualizable
     @JsonProperty(access = JsonProperty.Access.READ_ONLY) // Solo lectura en JSON
     private LocalDateTime entryTime;
-    private LocalDateTime exitTime;
 
-    // marcamos la salida del vehiculo
-    protected void markExit() {
-        this.exitTime = LocalDateTime.now();
-    }
 }

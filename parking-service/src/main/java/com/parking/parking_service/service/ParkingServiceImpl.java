@@ -1,6 +1,6 @@
 package com.parking.parking_service.service;
 
-import com.parking.parking_service.model.dto.AssignSpotRequestDTO;
+import com.parking.parking_service.model.dto.SpotRequestDTO;
 import com.parking.parking_service.model.dto.CreateParkingSpotDTO;
 import com.parking.parking_service.model.entities.ParkingSpot;
 import com.parking.parking_service.model.enums.SpotStatus;
@@ -40,28 +40,44 @@ public class ParkingServiceImpl implements ParkingSpotService{
         // agregar validaciones de entrada de datos
     }
 
-    @Override
-    @Transactional // porque modifica la BD
-    public ParkingSpot assignSpot(AssignSpotRequestDTO assignSpotRequestDTO) {
-        if(!vehicleClientFeign.isVehicleRegisteredToday(assignSpotRequestDTO.getVehiclePlate())){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Vehiculo no registrado hoy");
-        }
-        ParkingSpot spot = parkingSpotRepository
-                .findBySpotNumberAndStatus(assignSpotRequestDTO.getSpotNumber(),SpotStatus.AVAILABLE)
-                .orElseThrow(() -> new RuntimeException("❌ No available spots."));
-
-        spot.setStatus(SpotStatus.OCCUPIED);
-        spot.setVehiclePlate(assignSpotRequestDTO.getVehiclePlate());
-        spot.setEntryTime(LocalDateTime.now());
-
-        // agregar que verifique q este registrado el vehicle
-        // agregar validaciones de entrada de datos
-
-        return parkingSpotRepository.save(spot);
+@Override
+@Transactional // porque modifica la BD
+public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO) {
+    // Verificar si el vehículo está registrado hoy
+    if (!vehicleClientFeign.isVehicleRegisteredToday(spotRequestDTO.getVehiclePlate())) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vehiculo no registrado hoy");
     }
+
+    // Buscar el spot disponible con el número especificado
+    ParkingSpot spot = parkingSpotRepository
+            .findBySpotNumberAndStatus(spotRequestDTO.getSpotNumber(), SpotStatus.AVAILABLE)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No available spots."));
+
+    // Actualizar los datos del spot
+    spot.setStatus(SpotStatus.OCCUPIED);
+    spot.setVehiclePlate(spotRequestDTO.getVehiclePlate());
+    spot.setEntryTime(LocalDateTime.now());
+
+    // Guardar los cambios en la base de datos
+    return parkingSpotRepository.save(spot);
+}
 
     @Override
     public List<ParkingSpot> getAllParkingSpot() {
         return parkingSpotRepository.findAll();
+    }
+
+    @Override
+    public ParkingSpot releaseSpot(SpotRequestDTO spotRequestDTO) {
+        ParkingSpot spot = parkingSpotRepository
+                .findBySpotNumberAndStatus2(spotRequestDTO.getSpotNumber(),SpotStatus.OCCUPIED, spotRequestDTO.getVehiclePlate())
+                .orElseThrow(() -> new RuntimeException("❌ Vehicled don't find"));
+
+        spot.setStatus(SpotStatus.AVAILABLE);
+        spot.setVehiclePlate(null);
+        spot.setEntryTime(null);
+
+        return parkingSpotRepository.save(spot);
+
     }
 }

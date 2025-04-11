@@ -1,6 +1,6 @@
 package com.parking.parking_service.controller;
 
-import com.parking.parking_service.model.dto.AssignSpotRequestDTO;
+import com.parking.parking_service.model.dto.SpotRequestDTO;
 import com.parking.parking_service.model.dto.CreateParkingSpotDTO;
 import com.parking.parking_service.model.entities.ParkingSpot;
 import com.parking.parking_service.service.ParkingServiceImpl;
@@ -18,6 +18,12 @@ public class ParkingSpotsController {
     @Autowired
     private ParkingServiceImpl parkingServiceImpl;
 
+    // obtener todos los parking spots
+    @GetMapping
+    public ResponseEntity<List<ParkingSpot>> getAllParkingSpot(){
+        List<ParkingSpot> parkingSpots = parkingServiceImpl.getAllParkingSpot();
+        return ResponseEntity.ok(parkingSpots);
+    }
 
     // add nuevo parking disponible
     @PostMapping
@@ -31,16 +37,18 @@ public class ParkingSpotsController {
     }
 
     // ocupar parking
-    @PostMapping("/assign")
-    public ResponseEntity<ParkingSpot> assignSpot(@RequestBody AssignSpotRequestDTO assignSpotRequestDTO) {
-        ParkingSpot assigned = parkingServiceImpl.assignSpot(assignSpotRequestDTO);
+    @PutMapping("/assign")
+    public ResponseEntity<ParkingSpot> assignSpot(@RequestBody SpotRequestDTO spotRequestDTO) {
+        ParkingSpot assigned = parkingServiceImpl.assignSpot(spotRequestDTO);
         return ResponseEntity.ok(assigned);
     }
 
-    // obtener todos los parking spots
-    @GetMapping
-    public ResponseEntity<List<ParkingSpot>> getAllParkingSpot(){
-        List<ParkingSpot> parkingSpots = parkingServiceImpl.getAllParkingSpot();
-        return ResponseEntity.ok(parkingSpots);
+    // desocupar parking
+    @PutMapping("/release")
+    public ResponseEntity<ParkingSpot> releaseSpot(@RequestBody SpotRequestDTO spotRequestDTO) {
+        ParkingSpot assigned = parkingServiceImpl.releaseSpot(spotRequestDTO);
+        return ResponseEntity.ok(assigned);
     }
+
+
 }
