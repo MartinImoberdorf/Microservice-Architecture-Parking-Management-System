@@ -37,7 +37,7 @@ public class VehiclesController {
         return ResponseEntity.ok(vehicles);
     }
 
-    @GetMapping(path = "{licensePlate}")
+    @GetMapping("{licensePlate}")
     public ResponseEntity<List<Vehicle>>  findVehicleByLicensePlate(@PathVariable("licensePlate") String licensePlate){
         try {
             List<Vehicle> vehicles = vehiclesServiceImpl.findVehicleByLicensePlate(licensePlate);

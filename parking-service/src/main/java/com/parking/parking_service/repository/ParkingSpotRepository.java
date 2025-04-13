@@ -14,6 +14,11 @@ public interface ParkingSpotRepository extends JpaRepository<ParkingSpot, Long> 
     Optional<ParkingSpot> findBySpotNumberAndStatus(int spotNumber,SpotStatus status);
 
     @Query("SELECT p FROM ParkingSpot p WHERE p.spotNumber = :spotNumber AND p.status = :status AND p.vehiclePlate = :vehiclePlate")
-    Optional<ParkingSpot> findBySpotNumberAndStatus2(@Param("spotNumber") int spotNumber, @Param("status") SpotStatus status, @Param("vehiclePlate") String vehiclePlate);
+    Optional<ParkingSpot> findBySpotNumberAndStatusAndPlate(@Param("spotNumber") int spotNumber, @Param("status") SpotStatus status, @Param("vehiclePlate") String vehiclePlate);
 
+    @Query("SELECT CASE WHEN COUNT(p) > 0 THEN TRUE ELSE FALSE END FROM ParkingSpot p WHERE p.vehiclePlate = :vehiclePlate AND p.status = 'OCCUPIED'")
+    Boolean existsByVehiclePlate(@Param("vehiclePlate") String vehiclePlate);
+
+    ParkingSpot findBySpotNumber(int spotNumber);
 }
+

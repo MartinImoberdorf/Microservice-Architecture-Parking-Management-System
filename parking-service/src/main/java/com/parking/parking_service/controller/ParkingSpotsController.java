@@ -50,5 +50,14 @@ public class ParkingSpotsController {
         return ResponseEntity.ok(assigned);
     }
 
+    @GetMapping("/{spotNumber}")
+    public ResponseEntity<ParkingSpot> getParkingSpotBySpotNumber(@PathVariable("spotNumber") int spotNumber){
+        ParkingSpot parkingSpot = parkingServiceImpl.getParkingSpotBySpotNumber(spotNumber);
+        if (parkingSpot == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(parkingSpot);
+    }
+
 
 }
