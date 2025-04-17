@@ -81,8 +81,10 @@ public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO) {
 
     }
 
-    @Override
-    public ParkingSpot getParkingSpotBySpotNumber(int spotNumber) {
-        return parkingSpotRepository.findBySpotNumber(spotNumber);
+    // no funca
+    public Integer getSpotNumberByVehiclePlate(String vehiclePlate) {
+        return parkingSpotRepository.findSpotNumberByVehiclePlate(vehiclePlate)
+                .orElseThrow(() -> new RuntimeException("No spot found for vehicle plate: " + vehiclePlate));
     }
+
 }

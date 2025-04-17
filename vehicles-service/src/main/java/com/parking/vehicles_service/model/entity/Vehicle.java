@@ -16,8 +16,7 @@ public class Vehicle {
     private String licensePlate;
     private String brand;
     @JsonProperty(access = JsonProperty.Access.READ_ONLY) // Solo lectura en JSON
-    private LocalDateTime entryTime;
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY) // Solo lectura en JSON
+    private LocalDateTime entryTime = LocalDateTime.now();
     private LocalDateTime exitTime;
 
 }

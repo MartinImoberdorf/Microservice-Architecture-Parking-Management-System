@@ -9,4 +9,5 @@ public interface VehiclesService {
     public List<Vehicle> getAllVehicles();
     public List<Vehicle> findVehicleByLicensePlate(String licensePlate);
     public boolean wasRegisteredToday(String licensePlate);
+    public Vehicle releaseVehicle(String vehiclePlate);
 }

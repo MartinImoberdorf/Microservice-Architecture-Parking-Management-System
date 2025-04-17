@@ -22,5 +22,8 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
             @Param("end") LocalDateTime end
     );
 
+    @Query("SELECT v FROM Vehicle v WHERE v.licensePlate = :licensePlate AND v.exitTime IS NULL")
+    Vehicle findByLicensePlateAndExitTimeIsNull(@Param("licensePlate") String licensePlate);
+
 
 }

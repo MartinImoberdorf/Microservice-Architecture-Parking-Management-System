@@ -1,5 +1,6 @@
 package com.parking.parking_service.repository;
 
+import com.parking.parking_service.model.dto.SpotRequestDTO;
 import com.parking.parking_service.model.entities.ParkingSpot;
 import com.parking.parking_service.model.enums.SpotStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -19,6 +20,9 @@ public interface ParkingSpotRepository extends JpaRepository<ParkingSpot, Long> 
     @Query("SELECT CASE WHEN COUNT(p) > 0 THEN TRUE ELSE FALSE END FROM ParkingSpot p WHERE p.vehiclePlate = :vehiclePlate AND p.status = 'OCCUPIED'")
     Boolean existsByVehiclePlate(@Param("vehiclePlate") String vehiclePlate);
 
-    ParkingSpot findBySpotNumber(int spotNumber);
+
+    @Query("SELECT p.spotNumber FROM ParkingSpot p WHERE p.vehiclePlate = :plate AND p.status = 'OCCUPIED'")
+    Optional<Integer> findSpotNumberByVehiclePlate(@Param("plate") String plate);
+
 }
 

@@ -31,7 +31,7 @@ dependencies {
 	implementation("org.springframework.cloud:spring-cloud-starter-loadbalancer")
 	implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-
+	implementation ("org.springframework.cloud:spring-cloud-starter-openfeign")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	implementation("com.mysql:mysql-connector-j")
 
@@ -43,6 +43,8 @@ dependencies {
 	annotationProcessor("org.projectlombok:lombok")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+	implementation ("org.mariadb.jdbc:mariadb-java-client:3.1.4")
 }
 
 dependencyManagement {

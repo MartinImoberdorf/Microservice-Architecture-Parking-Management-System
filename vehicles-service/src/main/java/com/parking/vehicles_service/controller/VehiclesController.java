@@ -56,4 +56,12 @@ public class VehiclesController {
         boolean exists = vehiclesServiceImpl.wasRegisteredToday(licensePlate);
         return ResponseEntity.ok(exists);
     }
+
+
+    // desocupar parking
+    @PutMapping("/release/{licensePlate}")
+    public ResponseEntity<Vehicle> releaseSpot(@PathVariable("licensePlate") String plate) {
+        Vehicle vehicle = vehiclesServiceImpl.releaseVehicle(plate);
+        return ResponseEntity.ok(vehicle);
+    }
 }
