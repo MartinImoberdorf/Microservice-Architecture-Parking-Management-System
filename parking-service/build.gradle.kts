@@ -34,7 +34,8 @@ dependencies {
 
 	implementation ("org.springframework.cloud:spring-cloud-starter-openfeign") // OpenFeign
 
-	implementation("org.mariadb.jdbc:mariadb-java-client:3.1.4")
+	//implementation("org.mariadb.jdbc:mariadb-java-client:3.1.4")
+	implementation("com.mysql:mysql-connector-j")
 
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")

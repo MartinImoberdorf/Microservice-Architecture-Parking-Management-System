@@ -33,6 +33,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation ("org.springframework.cloud:spring-cloud-starter-openfeign")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
+	implementation("org.springframework.boot:spring-boot-starter-actuator") // info en Eureka:8761
 	implementation("com.mysql:mysql-connector-j")
 
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.0.2")
@@ -44,7 +45,7 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-	implementation ("org.mariadb.jdbc:mariadb-java-client:3.1.4")
+	//implementation ("org.mariadb.jdbc:mariadb-java-client:3.1.4")
 }
 
 dependencyManagement {
