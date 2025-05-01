@@ -50,13 +50,6 @@ public class VehiclesController {
         }
     }
 
-    // verifica si la patente fue registrada y no salio
-    @GetMapping("/activeToday/{licensePlate}")
-    public ResponseEntity<Boolean> isVehicleActiveToday(@PathVariable String licensePlate) {
-        boolean exists = vehiclesServiceImpl.wasRegisteredToday(licensePlate);
-        return ResponseEntity.ok(exists);
-    }
-
 
     // desocupar parking
     @PutMapping("/release/{licensePlate}")

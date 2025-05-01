@@ -65,17 +65,17 @@ public class VehiclesServiceImpl implements VehiclesService {
         Vehicle vehicle = vehicleRepository.findByLicensePlateAndExitTimeIsNull(vehiclePlate);
         if (vehicle == null) {
             throw new NotFoundException("Vehicle not found with license plate: " + vehiclePlate);
+        }else{
+            System.out.println("Releasing vehicle: " + vehicle);
+            vehicle.setExitTime(LocalDateTime.now());
+            vehicleRepository.save(vehicle);
+
+            SpotRequestDTO dto = new SpotRequestDTO();
+            dto.setVehiclePlate(vehicle.getLicensePlate());
+            dto.setSpotNumber(parkingSpotClientFeign.getSpotNumberByVehiclePlate(vehiclePlate));
+            parkingSpotClientFeign.releaseSpot(dto);
+
+            return vehicle;
         }
-
-        // Mark the vehicle as exited (assuming a method exists for this)
-        vehicle.setExitTime(LocalDateTime.now());
-        vehicleRepository.save(vehicle);
-
-        SpotRequestDTO dto = new SpotRequestDTO();
-        dto.setVehiclePlate(vehicle.getLicensePlate());
-        dto.setSpotNumber(parkingSpotClientFeign.getSpotNumberByVehiclePlate(vehiclePlate));
-        parkingSpotClientFeign.releaseSpot(dto);
-
-        return vehicle;
     }
 }

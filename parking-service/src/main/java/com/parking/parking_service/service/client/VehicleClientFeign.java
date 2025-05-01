@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 @FeignClient(name = "vehicles-service", url = "http://localhost:8090")
 public interface VehicleClientFeign {
 
-    @GetMapping("/api/v1/vehicles/activeToday/{licensePlate}")
+    @GetMapping("/api/v1/internal/vehicles/activeToday/{licensePlate}")
     boolean isVehicleRegisteredToday(@PathVariable String licensePlate);
 }

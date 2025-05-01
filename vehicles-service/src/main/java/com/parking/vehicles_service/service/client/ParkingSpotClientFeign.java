@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(name = "parking-service", url = "http://localhost:8091")
 public interface ParkingSpotClientFeign {
-    @PutMapping("/api/v1/parkingSpots/release")
+    @PutMapping("/api/v1/internal/parkingSpots/release")
     void releaseSpot(@RequestBody SpotRequestDTO request);
 
-    @GetMapping("/api/v1/parkingSpots/spot-number/{plate}")
+    @GetMapping("/api/v1/internal/parkingSpots/spot-number/{plate}")
     Integer getSpotNumberByVehiclePlate(@PathVariable("plate") String vehiclePlate);
 }
 

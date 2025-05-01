@@ -31,10 +31,17 @@ public class ParkingServiceImpl implements ParkingSpotService{
 
     @Override
     public  ParkingSpot addParkingSpot(CreateParkingSpotDTO createParkingSpotDTO) {
-        ParkingSpot spot = new ParkingSpot(); // usamos el Parking del entity
-        spot.setSpotNumber(createParkingSpotDTO.getSpotNumber()); // usamos los datos del DTO q necesitamos completar ahora
-        spot.setStatus(SpotStatus.AVAILABLE); // usamos los datos del DTO q necesitamos completar ahora
-        return parkingSpotRepository.save(spot);
+        if (parkingSpotRepository.existsBySpotNumber(createParkingSpotDTO.getSpotNumber())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Spot number already exists.");
+        }
+        try {
+            ParkingSpot spot = new ParkingSpot(); // usamos el Parking del entity
+            spot.setSpotNumber(createParkingSpotDTO.getSpotNumber()); // usamos los datos del DTO q necesitamos completar ahora
+            spot.setStatus(SpotStatus.AVAILABLE); // usamos los datos del DTO q necesitamos completar ahora
+            return parkingSpotRepository.save(spot);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
         // verificar que no exista dicho spotNumber
         // agregar validaciones de entrada de datos
