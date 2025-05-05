@@ -51,8 +51,11 @@ public class ParkingServiceImpl implements ParkingSpotService{
 @Transactional // porque modifica la BD
 public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO) {
         // Verificar si el vehículo está registrado hoy y que no se haya asignado a otro spot previamente
-        if (!vehicleClientFeign.isVehicleRegisteredToday(spotRequestDTO.getVehiclePlate()) && parkingSpotRepository.existsByVehiclePlate(spotRequestDTO.getVehiclePlate())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vehicle not registered today or already entered");
+        if (!vehicleClientFeign.isVehicleRegisteredToday(spotRequestDTO.getVehiclePlate())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The vehicle is not registered today.");
+        }
+        if (parkingSpotRepository.existsByVehiclePlate(spotRequestDTO.getVehiclePlate())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The vehicle has already been assigned a spot.");
         }
 
         // Buscar el spot disponible con el número especificado

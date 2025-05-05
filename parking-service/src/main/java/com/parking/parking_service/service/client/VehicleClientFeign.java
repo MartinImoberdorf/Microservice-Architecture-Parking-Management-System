@@ -10,4 +10,5 @@ public interface VehicleClientFeign {
 
     @GetMapping("/api/v1/internal/vehicles/activeToday/{licensePlate}")
     boolean isVehicleRegisteredToday(@PathVariable String licensePlate);
+
 }
