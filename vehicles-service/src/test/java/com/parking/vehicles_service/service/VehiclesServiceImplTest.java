@@ -3,6 +3,7 @@ package com.parking.vehicles_service.service;
 import com.parking.vehicles_service.model.entity.Vehicle;
 import com.parking.vehicles_service.repository.VehicleRepository;
 import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -16,7 +17,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
-@Disabled
 public class VehiclesServiceImplTest {
 
     @Mock

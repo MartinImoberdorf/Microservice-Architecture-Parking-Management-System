@@ -47,9 +47,9 @@ public class ParkingServiceImpl implements ParkingSpotService{
         // agregar validaciones de entrada de datos
     }
 
-@Override
-@Transactional // porque modifica la BD
-public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO) {
+    @Override
+    @Transactional // porque modifica la BD
+    public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO) {
         // Verificar si el vehículo está registrado hoy y que no se haya asignado a otro spot previamente
         if (!vehicleClientFeign.isVehicleRegisteredToday(spotRequestDTO.getVehiclePlate())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The vehicle is not registered today.");
@@ -91,10 +91,9 @@ public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO) {
 
     }
 
-    // no funca
+    @Override
     public Integer getSpotNumberByVehiclePlate(String vehiclePlate) {
         return parkingSpotRepository.findSpotNumberByVehiclePlate(vehiclePlate)
                 .orElseThrow(() -> new RuntimeException("No spot found for vehicle plate: " + vehiclePlate));
     }
-
 }

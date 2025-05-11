@@ -50,8 +50,6 @@ public class VehiclesController {
         }
     }
 
-
-    // desocupar parking
     @PutMapping("/release/{licensePlate}")
     public ResponseEntity<Vehicle> releaseSpot(@PathVariable("licensePlate") String plate) {
         Vehicle vehicle = vehiclesServiceImpl.releaseVehicle(plate);

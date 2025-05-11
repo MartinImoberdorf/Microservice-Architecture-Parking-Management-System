@@ -1,6 +1,5 @@
 package com.parking.parking_service.repository;
 
-import com.parking.parking_service.model.dto.SpotRequestDTO;
 import com.parking.parking_service.model.entities.ParkingSpot;
 import com.parking.parking_service.model.enums.SpotStatus;
 import org.springframework.data.jpa.repository.JpaRepository;

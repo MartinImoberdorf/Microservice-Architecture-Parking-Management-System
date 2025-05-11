@@ -12,4 +12,5 @@ public interface ParkingSpotService {
     public ParkingSpot assignSpot(SpotRequestDTO spotRequestDTO);
     public List<ParkingSpot> getAllParkingSpot();
     public  ParkingSpot releaseSpot(SpotRequestDTO spotRequestDTO);
+    public Integer getSpotNumberByVehiclePlate(String vehiclePlate);
 }
