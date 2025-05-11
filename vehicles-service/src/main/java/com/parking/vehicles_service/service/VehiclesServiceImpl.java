@@ -4,7 +4,7 @@ import com.parking.vehicles_service.model.dto.SpotRequestDTO;
 import com.parking.vehicles_service.model.entity.Vehicle;
 import com.parking.vehicles_service.repository.VehicleRepository;
 import com.parking.vehicles_service.service.client.ParkingSpotClientFeign;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.webjars.NotFoundException;
 
@@ -16,12 +16,12 @@ import java.util.List;
 @Service
 public class VehiclesServiceImpl implements VehiclesService {
 
-    @Autowired
-    private VehicleRepository vehicleRepository;
+    private final VehicleRepository vehicleRepository;
 
     private final ParkingSpotClientFeign parkingSpotClientFeign;
 
-    public VehiclesServiceImpl(ParkingSpotClientFeign parkingSpotClientFeign) {
+    public VehiclesServiceImpl(VehicleRepository vehicleRepository, ParkingSpotClientFeign parkingSpotClientFeign) {
+        this.vehicleRepository = vehicleRepository;
         this.parkingSpotClientFeign = parkingSpotClientFeign;
     }
 
@@ -60,6 +60,7 @@ public class VehiclesServiceImpl implements VehiclesService {
         return vehicleRepository.existsByLicensePlateRegisteredTodayAndNotExited(licensePlate, start, end);
     }
 
+    @Transactional
     @Override
     public Vehicle releaseVehicle(String vehiclePlate) {
         Vehicle vehicle = vehicleRepository.findByLicensePlateAndExitTimeIsNull(vehiclePlate);
