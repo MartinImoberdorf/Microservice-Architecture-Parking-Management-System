@@ -27,7 +27,7 @@ public class VehiclesController {
             return ResponseEntity.badRequest().body("Something is wrong");
         }
     }
-
+    
     @GetMapping
     public ResponseEntity<List<Vehicle>> getAllVehicles(){
         List<Vehicle> vehicles = vehiclesServiceImpl.getAllVehicles();
