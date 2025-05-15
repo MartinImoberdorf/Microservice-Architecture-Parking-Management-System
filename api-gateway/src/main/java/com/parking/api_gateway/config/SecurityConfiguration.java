@@ -14,14 +14,32 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception{
+        /*
         return httpSecurity
+                .csrf().disable()
                 .authorizeHttpRequests(registry->{
+                    registry.requestMatchers("/api/v1/auth/**").permitAll();
+                    registry.requestMatchers("/error").permitAll();
                     registry.requestMatchers("/api/v1/vehicles/**").hasRole("ADMIN");
                     registry.requestMatchers(HttpMethod.GET, "/api/v1/parking-spots/**").hasRole("USER");
                     registry.requestMatchers("/api/v1/parking-spots/**").hasRole("ADMIN");
-                    registry.requestMatchers("/api/v1/auth/**").permitAll();
                     registry.anyRequest().authenticated();
                 })
+                .httpBasic().disable()
+                .anonymous()// cambiar cuando ponga JWT
+                .and()
+                .build();
+
+
+         */
+
+        return httpSecurity
+                .csrf().disable()
+                .authorizeHttpRequests()
+                .anyRequest().permitAll()
+                .and()
                 .build();
     }
+
+
 }
