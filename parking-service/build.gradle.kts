@@ -34,6 +34,8 @@ dependencies {
 
 	implementation ("org.springframework.cloud:spring-cloud-starter-openfeign") // OpenFeign
 
+	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.0.2") // swagger
+
 	//implementation("org.mariadb.jdbc:mariadb-java-client:3.1.4")
 	implementation("com.mysql:mysql-connector-j")
 

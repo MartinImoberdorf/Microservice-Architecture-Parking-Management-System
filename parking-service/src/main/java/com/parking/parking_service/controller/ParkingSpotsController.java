@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Swagger -> http://localhost:8091/api/v1/parkingSpots/swagger-ui/index.html
+
 @RestController
 @RequestMapping("/parkingSpots")
 public class ParkingSpotsController {

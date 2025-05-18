@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+// Swagger -> http://localhost:8092/api/v1/auth/swagger-ui/index.html
+
 @RestController
 public class RegistrationController {
 
@@ -19,11 +21,6 @@ public class RegistrationController {
     public MyUser createUser(@RequestBody MyUser user){
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return myUserRepository.save(user);
-    }
-
-    @GetMapping("/ping")
-    public String ping() {
-        return "pong";
     }
 
 }

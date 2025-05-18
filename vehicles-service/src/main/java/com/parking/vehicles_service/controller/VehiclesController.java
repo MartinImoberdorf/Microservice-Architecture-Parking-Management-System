@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// Swagger -> http://localhost:8090/api/v1/swagger-ui.html
+// Swagger -> http://localhost:8090/api/v1/vehicles/swagger-ui/index.html
 
 @RestController
 @RequestMapping("/vehicles")
