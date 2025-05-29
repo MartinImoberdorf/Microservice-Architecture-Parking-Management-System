@@ -1,5 +1,6 @@
 package com.parking.auth_service.config;
 
+import com.parking.auth_service.AuthenticationSuccessHandler;
 import com.parking.auth_service.services.MyUserDetailService;
 import jakarta.ws.rs.HttpMethod;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
@@ -27,14 +30,26 @@ public class SecurityConfiguration {
 
 
     @Bean
+    public AuthenticationSuccessHandler authenticationSuccessHandler() {
+        return new AuthenticationSuccessHandler();
+    }
+
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf().disable()
-                .authorizeHttpRequests()
-                .requestMatchers("/login", "/register/user").permitAll() // Hacer públicos los endpoints de login y registro
-                .anyRequest().authenticated() // Requiere autenticación para otros endpoints
-                .and()
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS)) // Manejo de sesiones
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register/user").permitAll()
+                        .requestMatchers("/api/v1/view/**").authenticated()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .loginProcessingUrl("/api/v1/auth/login") // Tu endpoint
+                        .successHandler(authenticationSuccessHandler()) // Redirección según rol
+                        .permitAll()
+                )
+                .anonymous().disable()
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .build();
     }
 
