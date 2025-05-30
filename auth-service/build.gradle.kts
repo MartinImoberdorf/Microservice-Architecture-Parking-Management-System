@@ -37,6 +37,9 @@ dependencies {
 	implementation("org.springframework.cloud:spring-cloud-starter-config")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 
+	implementation("org.springframework.boot:spring-boot-starter-data-redis") // redis
+	implementation("org.springframework.session:spring-session-data-redis")  // redis
+
 	compileOnly("org.projectlombok:lombok")
 	runtimeOnly("com.mysql:mysql-connector-j")
 	annotationProcessor("org.projectlombok:lombok")

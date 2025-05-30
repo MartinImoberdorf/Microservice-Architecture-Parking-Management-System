@@ -5,11 +5,14 @@ import com.parking.auth_service.model.entity.MyUser;
 import com.parking.auth_service.repository.MyUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.authentication.AuthenticationManager;
+
+import java.util.Collections;
 
 
 // Swagger -> http://localhost:8092/api/v1/auth/swagger-ui/index.html
