@@ -70,7 +70,6 @@ public class RegistrationController {
         ));
         if(authentication.isAuthenticated()){
             String token = jwtService.generateToken(myUserDetailService.loadUserByUsername(loginForm.username()));
-            System.out.println(token);
             return ResponseEntity.ok(token);
         }else {
             throw new UsernameNotFoundException("Invalid credentials");
