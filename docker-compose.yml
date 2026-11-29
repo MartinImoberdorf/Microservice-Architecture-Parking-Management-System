@@ -1,0 +1,138 @@
+name: parking-management-system
+
+x-tcp-healthcheck: &tcp-healthcheck
+  interval: 5s
+  timeout: 3s
+  retries: 40
+  start_period: 10s
+
+x-service-env: &service-env
+  EUREKA_URL: http://service-registry:8761/eureka
+  CONFIG_SERVER_URL: http://config-server:8888
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_USERNAME: root
+  DB_PASSWORD: root
+  VEHICLES_SERVICE_URL: http://vehicles-service:8090
+  PARKING_SERVICE_URL: http://parking-service:8091
+  AUTH_SERVICE_URL: http://auth-service:8092
+  VIEW_SERVICE_URL: http://view-service:8093
+  EUREKA_INSTANCE_PREFERIPADDRESS: "true"
+
+x-business-depends: &business-depends
+  service-registry:
+    condition: service_healthy
+  config-server:
+    condition: service_healthy
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      <<: *tcp-healthcheck
+
+  service-registry:
+    build:
+      context: .
+      args:
+        SERVICE: service-registry
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/8761"]
+      <<: *tcp-healthcheck
+
+  config-server:
+    build:
+      context: .
+      args:
+        SERVICE: config-server
+    environment:
+      <<: *service-env
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCHLOCATIONS: file:/config/
+    volumes:
+      - ./config:/config:ro
+    ports:
+      - "8888:8888"
+    depends_on:
+      service-registry:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/8888"]
+      <<: *tcp-healthcheck
+
+  vehicles-service:
+    build:
+      context: .
+      args:
+        SERVICE: vehicles-service
+    environment: *service-env
+    ports:
+      - "8090:8090"
+    depends_on:
+      <<: *business-depends
+      mysql:
+        condition: service_healthy
+    restart: on-failure
+
+  parking-service:
+    build:
+      context: .
+      args:
+        SERVICE: parking-service
+    environment: *service-env
+    ports:
+      - "8091:8091"
+    depends_on:
+      <<: *business-depends
+      mysql:
+        condition: service_healthy
+    restart: on-failure
+
+  auth-service:
+    build:
+      context: .
+      args:
+        SERVICE: auth-service
+    environment: *service-env
+    ports:
+      - "8092:8092"
+    depends_on:
+      <<: *business-depends
+      mysql:
+        condition: service_healthy
+    restart: on-failure
+
+  view-service:
+    build:
+      context: .
+      args:
+        SERVICE: view-service
+    environment: *service-env
+    ports:
+      - "8093:8093"
+    depends_on: *business-depends
+    restart: on-failure
+
+  api-gateway:
+    build:
+      context: .
+      args:
+        SERVICE: api-gateway
+    environment: *service-env
+    ports:
+      - "8080:8080"
+    depends_on:
+      service-registry:
+        condition: service_healthy
+    restart: on-failure
+
+volumes:
+  mysql-data:

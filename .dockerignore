@@ -1,0 +1,7 @@
+.git
+.idea
+.atl
+Documentacion
+**/build
+**/.gradle
+**/*.iml

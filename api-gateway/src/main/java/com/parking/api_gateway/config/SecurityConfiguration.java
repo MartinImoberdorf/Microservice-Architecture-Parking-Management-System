@@ -29,7 +29,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/api/v1/auth/**").permitAll() // login, register públicos
                         .requestMatchers("/api/v1/view/**").authenticated() // Protegido por sesión
                         .requestMatchers("/api/v1/vehicles/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/parking-spots/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("/api/v1/parkingSpots/**").hasAnyRole("ADMIN", "USER")
                         .anyRequest().authenticated()
                 )
                 .anonymous().disable()

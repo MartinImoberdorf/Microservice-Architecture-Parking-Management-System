@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Microservice-Architecture-Parking-Management-System.iml" filepath="$PROJECT_DIR$/.idea/Microservice-Architecture-Parking-Management-System.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/auth-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/auth-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/parking-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/parking-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/vehicles-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/vehicles-service.main.iml" />
     </modules>
