@@ -5,51 +5,7 @@ manages parking spots (assign / release), and handles user registration and JWT 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    client[Client]
-
-    subgraph infra[Infrastructure]
-        registry[service-registry<br/>Eureka :8761]
-        config[config-server<br/>:8888]
-        files[(config/*.properties)]
-    end
-
-    gateway[api-gateway<br/>:8080]
-
-    subgraph business[Business services]
-        vehicles[vehicles-service<br/>:8090]
-        parking[parking-service<br/>:8091]
-        auth[auth-service<br/>:8092]
-        view[view-service<br/>:8093]
-    end
-
-    subgraph mysql[MySQL]
-        dbv[(vehicules)]
-        dbp[(parking-spots)]
-        dbu[(users)]
-    end
-
-    client --> gateway
-    gateway --> vehicles
-    gateway --> parking
-    gateway --> auth
-    gateway --> view
-
-    vehicles <-- Feign --> parking
-    view -- Feign --> parking
-
-    vehicles --> dbv
-    parking --> dbp
-    auth --> dbu
-
-    config --> files
-    business -. fetch config .-> config
-    business -. register .-> registry
-    gateway -. register .-> registry
-```
-
-A hand-drawn version with endpoint roles is available in `Documentacion/Arquitectura.PNG`.
+![Architecture diagram](docs/architecture.png)
 
 ### Components
 
